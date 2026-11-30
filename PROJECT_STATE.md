@@ -1,11 +1,11 @@
 # PROJECT STATE — PATXANGUILLES ANTIFEIXISTES
 
-Actualizado: 2026-11-24
+Actualizado: 2026-11-30
 Fuente principal: GitHub `bobruso/Patxanguilles` · rama `main`
 
 ## ESTADO GENERAL
-- Versión publicada actual: **v237**.
-- `version.json` marca 237.
+- Versión publicada actual: **v238**.
+- `version.json` marca 238.
 - Publicación mediante GitHub Pages.
 - Stack: HTML + CSS + JavaScript + Supabase/PostgreSQL.
 - `index.html` raíz es muy grande; preferir módulos externos cuando sea razonable.
@@ -24,9 +24,9 @@ Distinguir siempre:
 - PREPARADO PERO NO PUBLICADO
 
 ## VERSIONADO
-- Actual: **v237**.
-- `version.json` marca v237.
-- El historial visual incluye v237 (capa `patx-v237-release.js`). v235 y v230 no añadieron entrada visible por petición expresa del usuario.
+- Actual: **v238**.
+- `version.json` marca v238.
+- El historial visual incluye v237 (capa `patx-v237-release.js`). v238 no añadió entrada visible por petición expresa del usuario; v235 y v230 tampoco.
 - Cada publicación real debe actualizar versión y revisar historial/cache busting `?v=XXX` cuando corresponda.
 - No incrementar versión por pruebas.
 

@@ -2,6 +2,7 @@
   'use strict';
 
   const VERSION='237';
+  const DISPLAY_VERSION='238';
 
   function historyEntryHtml(){
     return `<section class="history-change-section" data-history-version="${VERSION}"><div class="history-section-number">${VERSION}</div><div class="history-section-content"><h2>Bienvenida musical y convocatoria rápida</h2><ul><li>Al entrar en la web, un aviso pregunta una sola vez por sesión si se quiere escuchar el playlist futbolero; «Sí» arranca el reproductor y «No» lo deja en pausa.</li><li>El balón de ENTRAR desaparece: al responder al aviso aparecen los cuatro accesos de la Home.</li><li>La música ya no se inicia sola con el primer clic en cualquier parte de la web.</li><li>Nueva tarjeta «Pegar convocatoria WhatsApp»: analiza el texto pegado, detecta la modalidad y prepara los equipos con el algoritmo o con una sala del Modo Entrenador.</li></ul></div></section>`;
@@ -16,7 +17,7 @@
     if(!history||!header)return;
 
     const versionLabel=header.querySelector('.history-version');
-    if(versionLabel)versionLabel.textContent='VERSIÓN v'+VERSION;
+    if(versionLabel)versionLabel.textContent='VERSIÓN v'+DISPLAY_VERSION;
 
     let section=history.querySelector(`[data-history-version="${VERSION}"]`);
     if(!section){
@@ -30,7 +31,7 @@
 
   function syncHomeVersionLink(){
     const link=document.querySelector('.home-version-link a');
-    if(link)link.textContent='v'+VERSION+' - Historial cambios';
+    if(link)link.textContent='v'+DISPLAY_VERSION+' - Historial cambios';
   }
 
   function boot(){

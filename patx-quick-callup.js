@@ -79,10 +79,22 @@
   function analyze(rawText) {
     const text = String(rawText || '');
     const roster = rosterForBothModes();
+    const normalizeName = name => (typeof normalizeCoachCallupName === 'function'
+      ? normalizeCoachCallupName(name)
+      : String(name || '').trim().toLowerCase());
+    const rosterNames = new Set(roster.map(normalizeName).filter(Boolean));
+    /* Un jugador de la plantilla no puede descartarse por parecerse a una
+       palabra de cabecera: «Julio» es un mes, pero también es un jugador. Si
+       el nombre está en la plantilla, participa. */
+    const acceptName = value => {
+      const normalized = normalizeName(value);
+      if (normalized && rosterNames.has(normalized)) return true;
+      return looksLikePersonName(value);
+    };
     const opts = {
       extendedReserveHeaders: true,
-      acceptParticipantName: looksLikePersonName,
-      acceptUnnumberedName: looksLikePersonName
+      acceptParticipantName: acceptName,
+      acceptUnnumberedName: acceptName
     };
 
     let parsed = { entries: [], skipped: [], participantLines: [] };

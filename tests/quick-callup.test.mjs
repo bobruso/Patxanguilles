@@ -182,6 +182,41 @@ const FS_10 = ['Pau', 'Álex', 'Ángel', 'Benja', 'Datxu', 'Dídac', 'Guillem', 
   assert.deepEqual(plain(analysis.guests.map(g => g.name)), ['Javi (Xavi)', 'Pepito ✅'], 'Anotaciones: se conserva el nombre escrito');
 }
 
+// Convocatoria real de WhatsApp: cabecera con fecha/hora y caracteres
+// invisibles de WhatsApp. «Julio» es jugador de la plantilla aunque también
+// sea un mes: no puede descartarse nunca.
+{
+  const real = [
+    'Dilluns 30 novembre P.D.*',
+    "20:30 - Autoproclamada República Socialista d'Albal",
+    '',
+    '1. César 🏃🏻\u200d♂️',
+    '2. Rico',
+    '3. Nelo',
+    '4. Sami\u2060',
+    '5. Datxu',
+    '6. \u2060Pau',
+    '7. \u2060Xavi',
+    '8. Jorge',
+    '9. Rares',
+    '10. Julio',
+    '11. Rafa',
+    '12. Guillem',
+    '13. \u2060Germán',
+    '14. Àlex'
+  ].join('\n');
+  const analysis = api.analyze(real);
+  assert.equal(analysis.count, 14, 'WhatsApp real: 14 titulares');
+  assert.equal(analysis.mode, 'f7', 'WhatsApp real: detecta Fútbol 7');
+  assert.equal(analysis.skipped.length, 1, 'WhatsApp real: solo la línea de hora queda ignorada');
+  assert.equal(analysis.guests.length, 0, 'WhatsApp real: todos son conocidos');
+  assert.deepEqual(plain(analysis.known).includes('Julio'), true, 'WhatsApp real: Julio cuenta como titular');
+  assert.deepEqual(plain(analysis.entries.map(entry => entry.name)),
+    ['César', 'Rico', 'Nelo', 'Sami', 'Datxu', 'Pau', 'Xavi', 'Jorge', 'Rares', 'Julio', 'Rafa', 'Guillem', 'Germán', 'Álex'],
+    'WhatsApp real: nombres limpios y en orden');
+  assert.deepEqual(plain(api.buildPlan(analysis).names).includes('Julio'), true, 'WhatsApp real: Julio llega al plan de equipos');
+}
+
 // Un enlace o una cabecera siguen sin contarse como jugador (aunque tengan letras).
 {
   const analysis = api.analyze([

@@ -194,7 +194,7 @@
   if (window.__patxRuntimeV237Loader) return;
   window.__patxRuntimeV237Loader = true;
   const script = document.createElement('script');
-  script.src = './patx-v237-release.js?v=237';
+  script.src = './patx-v237-release.js?v=238';
   script.async = false;
   script.dataset.patxRuntime = 'v237-release';
   document.head.appendChild(script);
