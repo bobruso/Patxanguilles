@@ -1,11 +1,11 @@
 # PROJECT STATE — PATXANGUILLES ANTIFEIXISTES
 
-Actualizado: 2026-11-30
+Actualizado: 2026-12-01
 Fuente principal: GitHub `bobruso/Patxanguilles` · rama `main`
 
 ## ESTADO GENERAL
-- Versión publicada actual: **v238**.
-- `version.json` marca 238.
+- Versión publicada actual: **v239**.
+- `version.json` marca 239.
 - Publicación mediante GitHub Pages.
 - Stack: HTML + CSS + JavaScript + Supabase/PostgreSQL.
 - `index.html` raíz es muy grande; preferir módulos externos cuando sea razonable.
@@ -24,9 +24,9 @@ Distinguir siempre:
 - PREPARADO PERO NO PUBLICADO
 
 ## VERSIONADO
-- Actual: **v238**.
-- `version.json` marca v238.
-- El historial visual incluye v237 (capa `patx-v237-release.js`). v238 no añadió entrada visible por petición expresa del usuario; v235 y v230 tampoco.
+- Actual: **v239**.
+- `version.json` marca v239.
+- El historial visual incluye v239 y v237 (capas `patx-v238-release.js` y `patx-v237-release.js`). v238 no añadió entrada visible por petición expresa del usuario; v235 y v230 tampoco.
 - Cada publicación real debe actualizar versión y revisar historial/cache busting `?v=XXX` cuando corresponda.
 - No incrementar versión por pruebas.
 
@@ -209,7 +209,20 @@ No crear tablas/RPC/policies sin comprobar equivalentes.
 - No reintroducir el balón «ENTRAR» ni el autostart de música por el primer clic: la música solo arranca con «Sí» en el aviso de sesión o pulsando play.
 - No duplicar la detección de convocatorias: el acceso rápido de WhatsApp debe seguir usando `scanCallupParticipantLines` / `parseCallupEntries`.
 
-## ÚLTIMA PUBLICACIÓN — v237 (2026-11-24)
+## ÚLTIMA PUBLICACIÓN — v239 (2026-12-01)
+- Corregido el bloqueo del desplazamiento al ajustar alineaciones: tras completar un intercambio, la pantalla conserva la clase `adjusting-lineups` y se pueden seguir haciendo cambios.
+- Ficheros: `index.html` (una línea en `chooseSwap`), `patx-v238-release.js` (historial visual v239), `patx-update.js` y `version.json` (239).
+- PROBADO: batería de navegador 49/49 (incluye abrir el panel, intercambiar, comprobar scroll y un segundo cambio); revertir el arreglo hace fallar ese caso.
+- PUBLICADO EN MAIN: ✅ autorizado por el usuario el 2026-12-01.
+- HISTORIAL VISUAL: entrada v239 incluida.
+
+## PUBLICACIÓN ANTERIOR — v238 (2026-11-30)
+- La convocatoria rápida de WhatsApp reconoce siempre a los jugadores de la plantilla: un nombre propio como «Julio» ya no se descarta por coincidir con un mes.
+- Sin entrada visible en el historial por petición expresa del usuario.
+- Capa `patx-v237-release.js` con `DISPLAY_VERSION='238'`; `version.json` 238.
+- PUBLICADO EN MAIN: ✅ autorizado por el usuario el 2026-11-30.
+
+## PUBLICACIÓN ANTERIOR — v237 (2026-11-24)
 - Bienvenida musical: aviso Sí/No una vez por sesión, sin balón de entrada y sin autostart de música.
 - Acceso rápido a convocatoria de WhatsApp desde la Home, con algoritmo o sala draft.
 - Se publican `patx-quick-callup.js`, `patx-quick-callup.css` y `patx-v237-release.js`; `patx-update.js` carga la capa v237.

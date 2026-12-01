@@ -1,8 +1,8 @@
 {
-  "version": 238,
-  "label": "v238",
+  "version": 239,
+  "label": "v239",
   "title": "Nueva versión disponible",
   "summary": [
-    "Mejoras internas de funcionamiento."
+    "Corrección al ajustar alineaciones: la pantalla ya mantiene el desplazamiento tras cada cambio."
   ]
 }

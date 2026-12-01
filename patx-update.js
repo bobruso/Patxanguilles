@@ -199,3 +199,14 @@
   script.dataset.patxRuntime = 'v237-release';
   document.head.appendChild(script);
 })();
+
+(function () {
+  'use strict';
+  if (window.__patxRuntimeV238Loader) return;
+  window.__patxRuntimeV238Loader = true;
+  const script = document.createElement('script');
+  script.src = './patx-v238-release.js?v=239';
+  script.async = false;
+  script.dataset.patxRuntime = 'v238-release';
+  document.head.appendChild(script);
+})();

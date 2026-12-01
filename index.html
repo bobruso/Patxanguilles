@@ -4885,7 +4885,7 @@ body.change-history-active #mobileFridayVideoBg{
   }
 }
 </style>
-<link rel="stylesheet" href="./patx-v212.css?v=231"><link rel="stylesheet" href="./patx-v213.css?v=231"><link rel="stylesheet" href="./patx-quick-callup.css?v=238"></head>
+<link rel="stylesheet" href="./patx-v212.css?v=231"><link rel="stylesheet" href="./patx-v213.css?v=231"><link rel="stylesheet" href="./patx-quick-callup.css?v=239"></head>
 <body>
 
 <div id="mobileFridayVideoBg" aria-hidden="true">
@@ -7561,7 +7561,7 @@ body.change-history-active #mobileFridayVideoBg{
   </div>
 </div>
 
-<script src="./patx-update.js?v=238"></script>
+<script src="./patx-update.js?v=239"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 function setupMobileDayBackground(){
@@ -9266,7 +9266,7 @@ function renderSquad(id,list,color){
   el.innerHTML=formationSlotsFor(list).map(({player,cls,role})=>`<button class="formation-player ${cls}" type="button" onclick="playerClick('${escapeJs(player)}')" title="${escapeHtml(db.players?.[player]?.position||'')}"><span class="formation-shirt ${color}"></span><span class="formation-name">${escapeHtml(player)}</span></button>`).join('');
 }
 function renderAdjust(){const make=(list,team)=>list.map((p,i)=>`<div class="adjust-player"><span>${escapeHtml(p)}</span><button class="swap" onclick="chooseSwap('${team}',${i})">${pendingSwap?(pendingSwap.team===team&&pendingSwap.index===i?'Seleccionado':'Cambiar'):'Cambiar'}</button></div>`).join('');document.getElementById('adjustRed').innerHTML=make(teams.red,'red');document.getElementById('adjustBlack').innerHTML=make(teams.black,'black')}
-function chooseSwap(team,index){if(!pendingSwap){pendingSwap={team,index};renderAdjust();return}if(pendingSwap.team===team){pendingSwap={team,index};renderAdjust();return}const a=teams[pendingSwap.team][pendingSwap.index],b=teams[team][index];teams[pendingSwap.team][pendingSwap.index]=b;teams[team][index]=a;pendingSwap=null;renderResults();document.getElementById('adjustPanel').classList.add('open')}
+function chooseSwap(team,index){if(!pendingSwap){pendingSwap={team,index};renderAdjust();return}if(pendingSwap.team===team){pendingSwap={team,index};renderAdjust();return}const a=teams[pendingSwap.team][pendingSwap.index],b=teams[team][index];teams[pendingSwap.team][pendingSwap.index]=b;teams[team][index]=a;pendingSwap=null;renderResults();document.getElementById('adjustPanel').classList.add('open');document.getElementById('results')?.classList.add('adjusting-lineups')}
 function toggleAdjust(){
   const panel=document.getElementById('adjustPanel');
   const results=document.getElementById('results');
@@ -11463,4 +11463,4 @@ document.addEventListener('keydown',e=>{
   window.addEventListener('scroll',closeTip,true);
 })();
 </script>
-<script src="./patx-v212.js?v=231"></script><script src="./patx-v213.js?v=231"></script><script src="./patx-v214.js?v=234"></script><script src="./patx-quick-callup.js?v=238"></script><script src="./patx-v227-photo-routing.js?v=227"></script></body></html>
+<script src="./patx-v212.js?v=231"></script><script src="./patx-v213.js?v=231"></script><script src="./patx-v214.js?v=234"></script><script src="./patx-quick-callup.js?v=239"></script><script src="./patx-v227-photo-routing.js?v=227"></script></body></html>
